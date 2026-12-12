@@ -1,0 +1,18 @@
+# Composer dependencies (restore with: composer install)
+vendor/
+# Secrets - commit only the *.example version
+.env
+.env.*
+!.env.example
+php/config/secrets.php
+# Database dumps and logs (may contain real user data)
+*.sql
+!schema.sql
+*.log
+# Uploads / generated files
+uploads/
+# Archives
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini

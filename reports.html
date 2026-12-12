@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Skip Eat</title>
+    <link rel="stylesheet" href="styles/reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <!-- Placeholder for logo -->
+            <img src="asset/skipeatwhtrans.png" alt="skipeat" srcset="">
+        </div>
+        <ul class="menu">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="products.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li class="active"><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+            <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+        </ul>
+        <div class="logout">
+            <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search reports...">
+            </div>
+
+            <div class="user-actions">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">LP</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h1><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
+                <div class="date-display">
+                    <i class="fas fa-calendar-alt"></i> <span id="currentDate"></span>
+                </div>
+            </div>
+
+            <!-- Reports Filters -->
+            <div class="reports-filters">
+                <div class="filter-group">
+                    <label for="dateRange">Date Range:</label>
+                    <select id="dateRange">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+
+                <div class="filter-group custom-range" style="display: none;">
+                    <label for="startDate">From:</label>
+                    <input type="date" id="startDate">
+                    <label for="endDate">To:</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <div class="filter-group">
+                    <label for="reportType">Report Type:</label>
+                    <select id="reportType">
+                        <option value="sales">Sales Report</option>
+                        <option value="orders">Order Report</option>
+                        <option value="popular">Popular Items</option>
+                        <option value="revenue">Revenue Analysis</option>
+                    </select>
+                </div>
+
+                <button id="generateReport" class="btn-primary">Generate Report</button>
+                <button id="exportReport" class="btn-secondary">Export to CSV</button>
+            </div>
+
+            <!-- Reports Summary Cards -->
+            <div class="report-cards">
+                <div class="report-card">
+                    <div class="card-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalOrders">156</h3>
+                        <p>Total Orders</p>
+                        <span class="card-trend positive">+12%</span>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="card-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalRevenue">₱24,580</h3>
+                        <p>Total Revenue</p>
+                        <span class="card-trend positive">+8%</span>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="card-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="avgOrderValue">₱158</h3>
+                        <p>Average Order Value</p>
+                        <span class="card-trend positive">+5%</span>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="card-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="popularItem">Chicken Pizza</h3>
+                        <p>Most Popular Item</p>
+                        <span class="card-trend">42 orders</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Daily Order Trends</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #4CAF50"></i> This
+                                Month</span>
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #FF9800"></i> Last
+                                Month</span>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder" id="ordersChart">
+                         Chart will be rendered here 
+                        <div class="chart-bars">
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 70%"></div>
+                                <div class="bar previous" style="height: 60%"></div>
+                                <div class="bar-label">Mon</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 85%"></div>
+                                <div class="bar previous" style="height: 75%"></div>
+                                <div class="bar-label">Tue</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 65%"></div>
+                                <div class="bar previous" style="height: 55%"></div>
+                                <div class="bar-label">Wed</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 90%"></div>
+                                <div class="bar previous" style="height: 80%"></div>
+                                <div class="bar-label">Thu</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 95%"></div>
+                                <div class="bar previous" style="height: 85%"></div>
+                                <div class="bar-label">Fri</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 75%"></div>
+                                <div class="bar previous" style="height: 65%"></div>
+                                <div class="bar-label">Sat</div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar current" style="height: 60%"></div>
+                                <div class="bar previous" style="height: 50%"></div>
+                                <div class="bar-label">Sun</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue by Category</h3>
+                    </div>
+                    <div class="chart-placeholder" id="revenueChart">
+                        Pie chart representation -- > 
+                        <div class="pie-chart">
+                            <div class="pie-segment" style="--percentage: 40; --color: #4CAF50;">
+                                <span>Main Dishes</span>
+                            </div>
+                            <div class="pie-segment" style="--percentage: 25; --color: #FF9800;">
+                                <span>Beverages</span>
+                            </div>
+                            <div class="pie-segment" style="--percentage: 20; --color: #2196F3;">
+                                <span>Snacks</span>
+                            </div>
+                            <div class="pie-segment" style="--percentage: 15; --color: #9C27B0;">
+                                <span>Desserts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Popular Items Section -->
+            <div class="popular-items">
+                <div class="section-header">
+                    <h3>Top Selling Items</h3>
+                    <button class="view-all-btn">View All</button>
+                </div>
+                <div class="items-grid">
+                    <div class="popular-item">
+                        <div class="item-rank">1</div>
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Chicken Pizza">
+                        <div class="item-info">
+                            <h4>Chicken Pizza</h4>
+                            <p>42 orders</p>
+                            <span class="item-revenue">₱5,040</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="item-rank">2</div>
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Beef Burger">
+                        <div class="item-info">
+                            <h4>Beef Burger</h4>
+                            <p>38 orders</p>
+                            <span class="item-revenue">₱3,610</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="item-rank">3</div>
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Pepperoni Pizza">
+                        <div class="item-info">
+                            <h4>Pepperoni Pizza</h4>
+                            <p>35 orders</p>
+                            <span class="item-revenue">₱4,550</span>
+                        </div>
+                    </div>
+                    <div class="popular-item">
+                        <div class="item-rank">4</div>
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="French Fries">
+                        <div class="item-info">
+                            <h4>French Fries</h4>
+                            <p>32 orders</p>
+                            <span class="item-revenue">₱1,440</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Data Table -->
+            <div class="report-table-container">
+                <div class="table-header">
+                    <h3>Detailed Order Report</h3>
+                    <div class="table-actions">
+                        <button class="action-btn"><i class="fas fa-print"></i> Print</button>
+                        <button class="action-btn"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Quantity</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportData">
+                        <tr>
+                            <td>#SK1256</td>
+                            <td>2023-10-26</td>
+                            <td>Louis P.</td>
+                            <td>Chicken Pizza, Orange Juice</td>
+                            <td>2</td>
+                            <td>₱190</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#SK1255</td>
+                            <td>2023-10-25</td>
+                            <td>Maria S.</td>
+                            <td>Beef Burger, French Fries</td>
+                            <td>1</td>
+                            <td>₱140</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#SK1254</td>
+                            <td>2023-10-24</td>
+                            <td>John D.</td>
+                            <td>Pepperoni Pizza, Coke</td>
+                            <td>1</td>
+                            <td>₱165</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#SK1253</td>
+                            <td>2023-10-23</td>
+                            <td>Sarah M.</td>
+                            <td>Caesar Salad, Chocolate Cake</td>
+                            <td>1</td>
+                            <td>₱140</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#SK1252</td>
+                            <td>2023-10-22</td>
+                            <td>Mike R.</td>
+                            <td>Cheeseburger, Fries, Milkshake</td>
+                            <td>1</td>
+                            <td>₱185</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample reports data
+        const reportsData = {
+            totalOrders: 156,
+            totalRevenue: 24580,
+            avgOrderValue: 158,
+            popularItem: "Chicken Pizza",
+            dailyTrends: [70, 85, 65, 90, 95, 75, 60],
+            previousTrends: [60, 75, 55, 80, 85, 65, 50],
+            revenueByCategory: [
+                { category: "Main Dishes", percentage: 40, revenue: 9832 },
+                { category: "Beverages", percentage: 25, revenue: 6145 },
+                { category: "Snacks", percentage: 20, revenue: 4916 },
+                { category: "Desserts", percentage: 15, revenue: 3687 }
+            ],
+            topItems: [
+                { name: "Chicken Pizza", orders: 42, revenue: 5040 },
+                { name: "Beef Burger", orders: 38, revenue: 3610 },
+                { name: "Pepperoni Pizza", orders: 35, revenue: 4550 },
+                { name: "French Fries", orders: 32, revenue: 1440 }
+            ]
+        };
+
+        // Display current date
+        const currentDate = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = currentDate.toLocaleDateString('en-US', options);
+
+        // Custom date range toggle
+        document.getElementById('dateRange').addEventListener('change', function () {
+            const customRange = document.querySelector('.custom-range');
+            if (this.value === 'custom') {
+                customRange.style.display = 'flex';
+            } else {
+                customRange.style.display = 'none';
+            }
+        });
+
+        // Generate report functionality
+        document.getElementById('generateReport').addEventListener('click', function () {
+            const dateRange = document.getElementById('dateRange').value;
+            const reportType = document.getElementById('reportType').value;
+
+            // Show loading state
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+            // Simulate API call
+            setTimeout(() => {
+                this.innerHTML = 'Generate Report';
+                updateReportData(dateRange, reportType);
+                alert('Report generated successfully!');
+            }, 1000);
+        });
+
+        // Export report functionality
+        document.getElementById('exportReport').addEventListener('click', function () {
+            // Simulate export process
+            this.innerHTML = '<i class="fas fa-download"></i> Exporting...';
+
+            setTimeout(() => {
+                this.innerHTML = 'Export to CSV';
+                alert('Report exported successfully!');
+            }, 500);
+        });
+
+        // Update report data based on filters
+        function updateReportData(dateRange, reportType) {
+            // In a real application, this would fetch data from an API
+            // For now, we'll just update the displayed values
+            document.getElementById('totalOrders').textContent = reportsData.totalOrders;
+            document.getElementById('totalRevenue').textContent = `₱${reportsData.totalRevenue.toLocaleString()}`;
+            document.getElementById('avgOrderValue').textContent = `₱${reportsData.avgOrderValue}`;
+            document.getElementById('popularItem').textContent = reportsData.popularItem;
+        }
+
+        // Initialize report data
+        updateReportData('30', 'sales');
+
+        // Print functionality
+        document.querySelector('.action-btn:nth-child(1)').addEventListener('click', function () {
+            window.print();
+        });
+
+        // Download functionality
+        document.querySelector('.action-btn:nth-child(2)').addEventListener('click', function () {
+            alert('Downloading report...');
+        });
+
+        // View all popular items
+        document.querySelector('.view-all-btn').addEventListener('click', function () {
+            alert('Showing all popular items...');
+            // In a real app, this would expand the list or navigate to a detailed page
+        });
+
+        // Responsive chart adjustments
+        window.addEventListener('resize', function () {
+            // In a real app with proper charts, you would redraw them here
+            console.log('Window resized - charts would be redrawn');
+        });
+    </script>
+</body>
+
+</html>

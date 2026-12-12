@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Properties</title>
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/properties.css" />
+  <link rel="stylesheet" href="styles/propertycard.css" />
+  <link rel="stylesheet" href="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.css" />
+  <link rel="icon" href="asset/emblem.png" />
+  <script src="https://uicdn.toast.com/calendar/latest/toastui-calendar.min.js"></script>
+  <style>
+    /* Edit Modal Styles */
+  </style>
+</head>
+
+<body>
+  <!-- Top Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <img src="asset/Logo_dark_text.png" alt="Integrio" id="logo" />
+    </div>
+
+    <!-- Hamburger Menu Button (visible on all screens) -->
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li class="active"><a href="properties.html">Properties</a></li>
+      <li><a href="calendar.html">Calendar</a></li>
+      <li>
+        <a href="messages.html">Messages</a>
+        <span class="nav-notification-count" id="messages-notification-count" style="display: none;">0</span>
+      </li>
+      <li><a href="dashboard.html">Reports</a></li>
+    </ul>
+
+    <div class="nav-profile">
+      <h4 id="fullname" style="font-weight: 100"></h4>
+      <div class="nav-profile-icons">
+        <div class="notification-icon">🔔</div>
+        <div class="account-dropdown">
+          <div class="account-icon">👤</div>
+          <div class="dropdown-content">
+            <!-- User info section -->
+            <div class="user-info">
+              <div class="user-name" id="dropdown-user-name"></div>
+              <div class="user-email" id="dropdown-user-email"></div>
+            </div>
+
+            <div class="dropdown-divider"></div>
+
+            <!-- Account options -->
+            <a href="profile.html">
+              <span class="dropdown-icon">👤</span>
+              My Profile
+            </a>
+            <a href="settings.html">
+              <span class="dropdown-icon">⚙️</span>
+              Settings
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <!-- Logout -->
+            <a href="#" id="btnlogout">
+              <span class="dropdown-icon">🚪</span>
+              Log out
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="header">
+      <h1>My Properties</h1>
+    </div>
+
+    <!-- Property Grid -->
+    <div class="product-grid">
+      <div class="add-card" onclick="openUploadModal()">+ Add Property</div>
+    </div>
+  </div>
+
+  <!-- Updated Upload Modal -->
+  <div class="upload-modal" id="uploadModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeUploadModal()">&times;</button>
+
+      <div class="con" id="con">
+        <div class="imgcon" onclick="document.getElementById('fileInput').click()">
+          <span class="placeholder-text" id="placeholder-text">+</span>
+          <img id="previewImg" alt="Preview" style="display: none" />
+        </div>
+        <div class="textcon">
+          <h2>Add Property</h2>
+          <form id="propertyForm" action="php/property_upload.php" method="post" enctype="multipart/form-data">
+            <input type="file" name="image" id="fileInput" accept="image/*" style="display: none" />
+
+            <div class="form-group">
+              <label>Property Name:</label>
+              <input type="text" name="property_name" placeholder="Enter a Property name" required />
+            </div>
+
+            <div class="form-group">
+              <label>Airbnb Ical link:</label>
+              <input type="text" name="airbnbIcal" placeholder="https://example.com/calendar.ics" required />
+            </div>
+
+            <div class="form-group">
+              <label>Address:</label>
+              <input type="text" name="address" placeholder="Located at?" required />
+            </div>
+
+            <div class="form-group">
+              <label>Description:</label>
+              <textarea name="description" placeholder="Enter a detailed property description" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Pick a Color:</label>
+              <input type="color" name="calcolor" id="calcolor" />
+            </div>
+
+            <input type="submit" value="Save Property" />
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="delete-modal-overlay">
+    <div class="delete-confirm-modal">
+      <h3>Delete Property</h3>
+      <p id="deleteMessage">Are you sure you want to delete this property?</p>
+      <div style="
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+          ">
+        <button id="cancelDelete" class="btn">Cancel</button>
+        <button id="confirmDelete" class="btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="edit-modal" id="editModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeEditModal()">&times;</button>
+
+      <div class="con">
+        <div class="imgcon">
+          <img src="" alt="Property Image" id="editModalImage" />
+        </div>
+        <div class="textcon">
+          <h2>Edit Property</h2>
+          <form id="editPropertyForm" action="php/property_update.php" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="property_id" id="editPropertyId" />
+
+            <!-- IMPORTANT: file input lives INSIDE the form -->
+            <input type="file" name="image" id="editFileInput" accept="image/*" style="display: none" />
+
+            <div class="form-group">
+              <label>Property Name:</label>
+              <input type="text" name="property_name" id="editPropertyName" placeholder="Enter a Property name"
+                required />
+            </div>
+
+            <div class="form-group">
+              <label>Address:</label>
+              <input type="text" name="address" id="editAddress" placeholder="Located at?" required />
+            </div>
+
+            <div class="form-group">
+              <label>Description:</label>
+              <textarea name="description" id="editDescription" placeholder="Enter a detailed property description"
+                required></textarea>
+            </div>
+
+            <input type="submit" value="Update Property" />
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hamburger menu functionality
+    const hamburgerMenu = document.getElementById("hamburgerMenu");
+    const navMenu = document.getElementById("navMenu");
+
+    if (hamburgerMenu && navMenu) {
+      hamburgerMenu.addEventListener("click", function (e) {
+        e.stopPropagation();
+        navMenu.classList.toggle("active");
+      });
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
+      if (
+        navMenu &&
+        navMenu.classList.contains("active") &&
+        !event.target.closest(".nav-menu") &&
+        !event.target.closest(".hamburger-menu")
+      ) {
+        navMenu.classList.remove("active");
+      }
+    });
+
+    // Close menu when clicking on a nav item (on mobile)
+    if (navMenu) {
+      navMenu.addEventListener("click", function (e) {
+        if (window.innerWidth <= 768 && e.target.tagName === "A") {
+          navMenu.classList.remove("active");
+        }
+      });
+    }
+
+    // Logout functionality
+    const logoutBtn = document.getElementById("btnlogout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.location.href = "index.html";
+      });
+    }
+
+    // Populate user info in dropdown
+    document.addEventListener("DOMContentLoaded", function () {
+      // Fetch user info for all pages
+      fetch("php/dashboard.php")
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success) {
+            const fullnameElement = document.getElementById("fullname");
+            const dropdownName =
+              document.getElementById("dropdown-user-name");
+            const dropdownEmail = document.getElementById(
+              "dropdown-user-email"
+            );
+
+            if (fullnameElement) {
+              fullnameElement.innerText = data.fullname;
+            }
+            if (dropdownName) {
+              dropdownName.innerText = data.fullname;
+            }
+            if (dropdownEmail && data.email) {
+              dropdownEmail.innerText = data.email;
+            } else if (dropdownEmail) {
+              dropdownEmail.style.display = "none";
+            }
+          }
+        })
+        .catch((err) => console.error("Fetch error:", err));
+    });
+
+    // Modal Functions
+    function openUploadModal() {
+      document.getElementById("uploadModal").style.display = "flex";
+    }
+
+    function closeUploadModal() {
+      document.getElementById("uploadModal").style.display = "none";
+      document.getElementById("propertyForm").reset();
+      document.getElementById("previewImg").style.display = "none";
+      document.getElementById("placeholder-text").style.display = "block";
+    }
+
+    // Edit Modal Functions
+    function openEditModal(
+      propertyId,
+      propertyName,
+      airbnbIcal,
+      address,
+      description,
+      imageSrc
+    ) {
+      // Populate the form fields with the property data
+      document.getElementById("editPropertyId").value = propertyId;
+      document.getElementById("editPropertyName").value = propertyName;
+      document.getElementById("editAddress").value = address;
+      document.getElementById("editDescription").value = description;
+
+      // Set the image if available
+      if (imageSrc) {
+        document.getElementById("editModalImage").src = imageSrc;
+      }
+
+      // Show the modal
+      document.getElementById("editModal").style.display = "flex";
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").style.display = "none";
+    }
+
+    // Delete Modal Functions
+    function openDeleteModal(propertyId, propertyName, propertyAddress) {
+      // Set the property info in the modal
+      document.getElementById(
+        "deleteMessage"
+      ).textContent = `Are you sure you want to delete "${propertyName}"? This action cannot be undone.`;
+
+      // Store the property ID in a data attribute for later use
+      document.getElementById("deleteModal").dataset.propertyId = propertyId;
+      document.getElementById("deleteModal").dataset.propertyName = propertyName;
+
+      // Show the modal
+      document.getElementById("deleteModal").style.display = "flex";
+    }
+
+    function closeDeleteModal() {
+      document.getElementById("deleteModal").style.display = "none";
+      // Clear the stored data
+      delete document.getElementById("deleteModal").dataset.propertyId;
+      delete document.getElementById("deleteModal").dataset.propertyName;
+    }
+
+    // Image Preview for Upload Modal
+    document
+      .getElementById("fileInput")
+      .addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("previewImg").src = e.target.result;
+            document.getElementById("previewImg").style.display = "block";
+            document.getElementById("placeholder-text").style.display =
+              "none";
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+    // Edit Image Preview
+    document
+      .getElementById("editFileInput")
+      .addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("editModalImage").src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+    // Fetch & Display properties
+    function renderProperties() {
+      fetch("php/property_fetch.php")
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data.success) {
+            console.error("Fetch properties error:", data.message);
+            return;
+          }
+
+          const grid = document.querySelector(".product-grid");
+          const addCard = document.querySelector(".add-card");
+
+          // Remove old property cards
+          document
+            .querySelectorAll(".property-card")
+            .forEach((el) => el.remove());
+
+          data.properties.forEach((property) => {
+            const card = document.createElement("div");
+            card.classList.add("property-card");
+            card.dataset.id = property.id;
+            card.innerHTML = `
+                    <div class="image-wrapper">
+                        ${property.image
+                ? `<img src="${property.image}" class="property-img">`
+                : ""
+              }
+                        <input type="checkbox" 
+                               class="property-checkbox" 
+                               data-name="${property.name}" 
+                               ${property.active ? "checked" : ""}>
+                        <div class="image-actions">
+                            <img src="asset/editicon.svg" class="icon-btn edit-btn" alt="Edit">
+                            <img src="asset/deleteico.svg" class="icon-btn delete-btn" alt="Delete">
+                        </div>
+                    </div>
+                    <h4>${property.name}</h4>
+                    <p><strong>Address:</strong> ${property.address}</p>
+                    <p class="property-desc">${property.description}</p>
+                `;
+
+            // 🔹 Event listener for checkbox toggle
+            const checkbox = card.querySelector(".property-checkbox");
+            checkbox.addEventListener("change", async (e) => {
+              const propertyName = e.target.dataset.name;
+              const isActive = e.target.checked ? "active" : "not Active";
+
+              try {
+                const response = await fetch("php/property_status.php", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                  },
+                  body: `name=${encodeURIComponent(
+                    propertyName
+                  )}&active=${encodeURIComponent(isActive)}`,
+                });
+
+                if (!response.ok) throw new Error("Failed to update");
+
+                const result = await response.text();
+                console.log("Server response:", result);
+              } catch (error) {
+                console.error("Error:", error);
+                e.target.checked = !e.target.checked; // rollback if fails
+              }
+            });
+
+            // 🔹 Event listener for edit button
+            const editBtn = card.querySelector(".edit-btn");
+            editBtn.addEventListener("click", () => {
+              openEditModal(
+                property.id,
+                property.name,
+                property.airbnb_ical || "",
+                property.address,
+                property.description,
+                property.image
+              );
+            });
+
+            // 🔹 Event listener for delete button - Now opens modal instead of confirm
+            const deleteBtn = card.querySelector(".delete-btn");
+            deleteBtn.addEventListener("click", () => {
+              openDeleteModal(property.id, property.name, property.address);
+            });
+
+            grid.insertBefore(card, addCard);
+          });
+        })
+        .catch((err) => console.error("Fetch properties error:", err));
+    }
+
+    // Handle form submission (send to PHP)
+    document
+      .getElementById("propertyForm")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        fetch("php/property_upload.php", {
+          method: "POST",
+          body: formData,
+        })
+          .then(async (res) => {
+            const ct = res.headers.get("content-type") || "";
+            if (ct.includes("application/json")) return res.json();
+            const text = await res.text();
+            throw new Error("Non-JSON response:\n" + text.slice(0, 500));
+          })
+          .then((data) => {
+            console.log("Upload response:", data);
+            if (data.success) {
+              renderProperties();
+              closeUploadModal();
+            } else {
+              console.log("Error: " + data.message);
+            }
+          })
+          .catch((err) => {
+            console.error("Upload error:", err);
+            console.log("Upload failed.\n" + err.message);
+          });
+      });
+
+    // Handle edit form submission
+    document
+      .getElementById("editPropertyForm")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+
+        fetch("php/property_edit.php", {
+          method: "POST",
+          body: formData,
+        })
+          .then(async (res) => {
+            const ct = res.headers.get("content-type") || "";
+            if (ct.includes("application/json")) return res.json();
+            const text = await res.text();
+            throw new Error("Non-JSON response:\n" + text.slice(0, 500));
+          })
+          .then((data) => {
+            console.log("Update response:", data);
+            if (data.success) {
+              renderProperties();
+              closeEditModal();
+            } else {
+              console.log("Error: " + data.message);
+            }
+          })
+          .catch((err) => {
+            console.error("Update error:", err);
+            console.log("Update failed.\n" + err.message);
+          });
+      });
+
+    // Handle delete confirmation
+    document
+      .getElementById("confirmDelete")
+      .addEventListener("click", function () {
+        const propertyId =
+          document.getElementById("deleteModal").dataset.propertyId;
+        const propertyName =
+          document.getElementById("deleteModal").dataset.propertyName;
+
+        if (!propertyId) return;
+
+        // Show loading state
+        const deleteBtn = document.getElementById("confirmDelete");
+        const originalText = deleteBtn.textContent;
+        deleteBtn.textContent = "Deleting...";
+        deleteBtn.disabled = true;
+
+        // Send delete request
+        fetch("php/property_delete.php", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: `id=${encodeURIComponent(propertyId)}`,
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              // Remove the card from the DOM
+              const card = document.querySelector(
+                `.property-card[data-id="${propertyId}"]`
+              );
+              if (card) {
+                card.style.opacity = "0";
+                card.style.transition = "opacity 0.3s ease";
+                setTimeout(() => {
+                  card.remove();
+                  // Show success message
+                  console.log(
+                    `"${propertyName}" has been successfully deleted.`
+                  );
+                }, 300);
+              }
+            } else {
+              console.log("Delete failed: " + data.message);
+            }
+
+            // Close modal
+            closeDeleteModal();
+          })
+          .catch((err) => {
+            console.error("Delete fetch error:", err);
+            console.log("Error deleting property.");
+          })
+          .finally(() => {
+            // Reset button state
+            deleteBtn.textContent = originalText;
+            deleteBtn.disabled = false;
+          });
+      });
+
+    // Handle cancel delete
+    document
+      .getElementById("cancelDelete")
+      .addEventListener("click", closeDeleteModal);
+
+    // Close modals when clicking outside of them
+    document
+      .getElementById("deleteModal")
+      .addEventListener("click", function (e) {
+        if (e.target === this) {
+          closeDeleteModal();
+        }
+      });
+
+    document
+      .getElementById("editModal")
+      .addEventListener("click", function (e) {
+        if (e.target === this) {
+          closeEditModal();
+        }
+      });
+
+    document
+      .getElementById("uploadModal")
+      .addEventListener("click", function (e) {
+        if (e.target === this) {
+          closeUploadModal();
+        }
+      });
+
+    // Close modals with Escape key
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (document.getElementById("deleteModal").style.display === "flex") {
+          closeDeleteModal();
+        }
+        if (document.getElementById("editModal").style.display === "flex") {
+          closeEditModal();
+        }
+        if (document.getElementById("uploadModal").style.display === "flex") {
+          closeUploadModal();
+        }
+      }
+    });
+
+    // Initial load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProperties();
+    });
+  </script>
+</body>
+
+</html>

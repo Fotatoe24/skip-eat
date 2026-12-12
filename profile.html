@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Skip Eat</title>
+  <link rel="stylesheet" href="styles/profile.css" />
+  <link rel="icon" href="asset/emblem.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <!-- Placeholder for logo -->
+      <img src="asset/skipeatwhtrans.png" alt="skipeat" srcset="">
+    </div>
+    <ul class="menu">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="products.html"><i class="fas fa-utensils"></i> Menu</a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+      <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+      <li class="active"><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+    </ul>
+    <div class="logout">
+      <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <header class="topbar">
+      <h1 id="username">Owner Dashboard</h1>
+      <div class="profile">
+        <span id="fullname">Admin Manager</span>
+        <div class="dropdown">
+          <button class="profile-btn"><i class="fas fa-user"></i></button>
+          <div class="dropdown-content">
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+            <a href="help.html"><i class="fas fa-question-circle"></i> Help & Support</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="profile-header">
+      <div class="profile-avatar" id="profile-avatar">SE</div>
+      <div class="profile-info">
+        <h1 id="profile-name">Student Name</h1>
+        <p id="profile-email">student@email.com</p>
+        <p>Member since <span id="member-since">September 2025</span></p>
+      </div>
+    </div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+
+      <!-- Profile Header -->
+
+
+      <div class="profile-card">
+        <h2>🏪 Business Information</h2>
+        <div class="form-group">
+          <label for="storeName">Store Name</label>
+          <input type="text" id="storeName" value="Loca de Mocha">
+        </div>
+        <div class="form-group">
+          <label for="contact">Contact Number</label>
+          <input type="text" id="contact" value="+63 912 345 6789">
+        </div>
+        <div class="form-group">
+          <label for="logoUpload">Upload Logo</label>
+          <input type="file" id="logoUpload" accept="image/*">
+        </div>
+        <button type="button" class="btn-primary">Save Business Info</button>
+      </div>
+
+      <!-- Personal Information -->
+      <div class="profile-card">
+        <h2><i class="fas fa-id-card"></i> Personal Information</h2>
+        <form id="personal-info-form">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname-input" name="fullname-input" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email-input" name="email" placeholder="Email" readonly />
+          </div>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+      </div>
+
+
+
+      <!-- Notifications -->
+      <div class="profile-card">
+        <h2><i class="fas fa-bell"></i> Notification Preferences</h2>
+        <div class="notification-item">
+          <div>
+            <strong>Email Notifications</strong>
+            <p>Receive important updates via email</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div>
+            <strong>Order Updates</strong>
+            <p>Get notified when your order is ready</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="notification-item">
+          <div>
+            <strong>Loyalty Rewards</strong>
+            <p>Stay updated on points & promos</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="profile-card">
+        <h2><i class="fas fa-lock"></i> Security</h2>
+        <form id="password-form">
+          <div class="form-group">
+            <label for="current-password">Current Password</label>
+            <input type="password" id="current-password" name="current-password" placeholder="Current Password"
+              required />
+          </div>
+          <div class="form-group">
+            <label for="new-password">New Password</label>
+            <input type="password" id="new-password" name="new-password" placeholder="New Password" required />
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">Confirm New Password</label>
+            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm New Password"
+              required />
+          </div>
+          <button type="submit" class="btn-primary">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toast-icon"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="scripts/profile.js"></script>
+</body>
+
+</html>

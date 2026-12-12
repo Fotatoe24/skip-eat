@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings - Skipeat</title>
+  <link rel="stylesheet" href="styles/settings.css" />
+  <link rel="icon" href="asset/emblem.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <!-- Placeholder for logo -->
+        <img src="asset/skipeatwhtrans.png" alt="skipeat" srcset="">
+      </div>
+      <ul class="menu">
+        <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="products.html"><i class="fas fa-utensils"></i> Menu</a></li>
+        <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+        <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+        <li class="active"><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+      </ul>
+      <div class="logout">
+        <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+      <header class="topbar">
+        <h1 id="username">Owner Dashboard</h1>
+        <div class="profile">
+          <span id="fullname">Admin Manager</span>
+          <div class="dropdown">
+            <button class="profile-btn"><i class="fas fa-user"></i></button>
+            <div class="dropdown-content">
+              <a href="profile.html"><i class="fas fa-user-circle"></i> My Profile</a>
+              <a href="help.html"><i class="fas fa-question-circle"></i> Help & Support</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Settings Page Content -->
+      <div class="settings-container">
+
+        <div class="settings-header">
+          <h1>Settings</h1>
+          <p>Manage your account settings and preferences</p>
+        </div>
+
+        <!-- Settings form/cards -->
+        <form id="settings-form">
+          <div class="settings-grid">
+
+            <!-- Order & Pickup Settings -->
+            <div class="settings-card">
+              <h2>🛒 Order & Pickup</h2>
+              <div class="form-group">
+                <label for="cutoff">Order Cutoff Time</label>
+                <input type="time" id="cutoff" value="09:30">
+              </div>
+              <div class="form-group">
+                <label for="pickupSlots">Pickup Slots</label>
+                <select id="pickupSlots">
+                  <option>Every 15 minutes</option>
+                  <option>Every 30 minutes</option>
+                  <option selected>Hourly</option>
+                </select>
+              </div>
+              <div class="notification-item">
+                <span>Auto-confirm Orders</span>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <button type="button" class="btn-primary">Save Pickup Settings</button>
+            </div>
+
+            <div class="settings-card">
+              <h2>📦 Inventory Preferences</h2>
+              <div class="form-group">
+                <label for="currency">Currency</label>
+                <select id="currency">
+                  <option selected>PHP (₱)</option>
+                  <option>USD ($)</option>
+                </select>
+              </div>
+              <div class="notification-item">
+                <span>Enable Low Stock Alerts</span>
+                <label class="switch">
+                  <input type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <button type="button" class="btn-primary">Save Inventory Settings</button>
+            </div>
+
+            <!-- Appearance -->
+            <div class="settings-card">
+              <h2>🎨 Appearance</h2>
+              <div class="form-group">
+                <label for="theme">Theme</label>
+                <select id="theme">
+                  <option selected>Light</option>
+                  <option>Dark</option>
+                  <option>System default</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary">Apply</button>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-card danger-zone">
+              <h2>⚠️ Delete Account</h2>
+              <p>Once deleted, there is no going back.</p>
+              <button type="button" class="btn-danger">Delete Account</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar toggle
+    const sidebar = document.querySelector(".sidebar");
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    sidebarToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+
+    // Logout
+    document.getElementById("btnlogout").addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+
+</html>

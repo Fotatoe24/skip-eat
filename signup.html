@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-Up</title>
+    <link rel="stylesheet" href="styles/loginSignup.css">
+</head>
+
+<body>
+    <div class="conLogo">
+        <img src="asset/skipeatTrans.png" alt="" srcset="">
+    </div>
+
+    <div class="container">
+        <form id="signupForm" method="post" action="php/signup.php">
+            <h2>Sign Up</h2>
+
+            <!-- Full Name -->
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+            </div>
+
+            <!-- Email -->
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" name="conPassword" placeholder="Confirm Password" required>
+            </div>
+
+            <!-- Role Selection -->
+            <div class="input-group">
+                <label>Sign up as</label>
+                <select name="role" id="role" required>
+                    <option value="student">Student</option>
+                    <option value="student">School Staff</option>
+                    <option value="seller">Seller</option>
+                </select>
+            </div>
+
+            <!-- Owner Fields (hidden by default) -->
+            <div id="ownerFields" style="display:none;">
+                <div class="input-group">
+                    <label>Business / Canteen Name</label>
+                    <input type="text" name="business_name" placeholder="Canteen Name">
+                </div>
+
+                <div class="input-group">
+                    <label>Business ID</label>
+                    <input type="text" id="business_id" name="business_id" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label>Contact Number</label>
+                    <input type="tel" name="contact" placeholder="e.g. 09123456789">
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <p id="errorMsg"
+                style="color:red; font-size:14px; margin:10px 0; text-align:center; min-height:18px; visibility:hidden;">
+            </p>
+
+            <!-- Submit -->
+            <button type="submit" class="btn" name="signup">Sign Up</button>
+        </form>
+
+        <div class="switch">
+            Already have an account? <a href="index.html">Login</a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toast-icon"></span>
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="scripts/signup.js"></script>
+</body>
+
+</html>

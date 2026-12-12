@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skip Eat - Menu Management</title>
+  <link rel="stylesheet" href="styles/products.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <!-- Placeholder for logo -->
+      <img src="asset/skipeatwhtrans.png" alt="skipeat" srcset="">
+    </div>
+    <ul class="menu">
+      <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li class="active"><a href="products.html"><i class="fas fa-utensils"></i> Menu</a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+      <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+      <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+    </ul>
+    <div class="logout">
+      <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <header class="topbar">
+      <h1 id="username">Owner Dashboard</h1>
+      <div class="profile">
+        <span id="fullname">Admin Manager</span>
+        <div class="dropdown">
+          <button class="profile-btn"><i class="fas fa-user"></i></button>
+          <div class="dropdown-content">
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+            <a href="help.html"><i class="fas fa-question-circle"></i> Help & Support</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu Grid -->
+    <div class="product-grid">
+      <!-- Add Product Card -->
+      <div class="add-card" onclick="openUploadModal()">
+        <i class="fas fa-plus"></i> Add Menu Item
+      </div>
+
+      <!-- Sample Menu Items -->
+    </div>
+
+    <!-- Add Menu Item Modal -->
+    <div class="upload-modal" id="uploadModal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeUploadModal()">&times;</button>
+
+        <div class="con" id="con">
+          <div class="imgcon" onclick="document.getElementById('fileInput').click()">
+            <span class="placeholder-text" id="placeholder-text">+</span>
+            <img id="previewImg" alt="Preview" style="display: none" />
+          </div>
+          <div class="textcon">
+            <h2>Add Menu Item</h2>
+            <form id="productForm">
+              <input type="file" name="image" id="fileInput" accept="image/*" style="display: none" />
+
+              <div class="form-group">
+                <label>Item Name:</label>
+                <input type="text" name="item_name" placeholder="Enter item name" required />
+              </div>
+
+              <div class="form-group">
+                <label>Price (₱):</label>
+                <input type="number" name="price" placeholder="Enter price" min="0" step="0.01" required />
+              </div>
+
+              <div class="form-group">
+                <label>Category:</label>
+                <select name="category" required>
+                  <option value="">Select Category</option>
+                  <option value="Main Dishes">Main Dishes</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Desserts">Desserts</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Description:</label>
+                <textarea name="description" placeholder="Enter item description" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Initial Stock:</label>
+                <input type="number" name="stock" placeholder="Enter initial stock" min="0" required />
+              </div>
+
+              <input type="submit" value="Save Menu Item" />
+            </form>
+            <div class="success-message" id="successMessage">
+              Menu item successfully added!
+            </div>
+          </div>
+          <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+              <div class="loader"></div>
+              <h2>Saving to Database</h2>
+              <p>Please wait while we store your data...</p>
+
+              <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+              </div>
+
+              <div class="status-text" id="statusText">Connecting to database...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="delete-modal-overlay">
+      <div class="delete-confirm-modal">
+        <h3>Delete Menu Item</h3>
+        <p id="deleteMessage">Are you sure you want to delete this menu item?</p>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button id="cancelDelete" class="btn" style="background-color: var(--light-gray);">Cancel</button>
+          <button id="confirmDelete" class="btn" style="background-color: var(--danger); color: white;">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="edit-modal" id="editModal">
+      <div class="modal-content">
+        <button class="close-btn" onclick="closeEditModal()">&times;</button>
+
+        <div class="con">
+          <div class="imgcon">
+            <img src="" alt="Menu Item Image" id="editModalImage" />
+          </div>
+          <div class="textcon">
+            <h2>Edit Menu Item</h2>
+            <form id="editproductForm">
+              <input type="hidden" name="item_id" id="editItemId" />
+
+              <input type="file" name="image" id="editFileInput" accept="image/*" style="display: none" />
+
+              <div class="form-group">
+                <label>Item Name:</label>
+                <input type="text" name="item_name" id="editItemName" placeholder="Enter item name" required />
+              </div>
+
+              <div class="form-group">
+                <label>Price (₱):</label>
+                <input type="number" name="price" id="editPrice" placeholder="Enter price" min="0" step="0.01"
+                  required />
+              </div>
+
+              <div class="form-group">
+                <label>Category:</label>
+                <select name="category" id="editCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="Main Dishes">Main Dishes</option>
+                  <option value="Snacks">Snacks</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Desserts">Desserts</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Description:</label>
+                <textarea name="description" id="editDescription" placeholder="Enter item description"
+                  required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Current Stock:</label>
+                <input type="number" name="stock" id="editStock" placeholder="Enter stock" min="0" required />
+              </div>
+
+              <input type="submit" value="Update Menu Item" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="scripts/product.js"></script>
+</body>
+
+</html>

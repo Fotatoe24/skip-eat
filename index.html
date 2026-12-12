@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="styles/loginSignup.css" />
+  <link rel="icon" href="asset/emblem.png" />
+</head>
+
+<body>
+  <div class="conLogo">
+    <img src="asset/skipeatTrans.png" alt="" srcset="">
+  </div>
+
+  <div class="container">
+    <!-- Login Form -->
+    <form id="loginForm" method="post">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required id="emailField" />
+        <img id="emailsvg" src="asset/email.svg" alt="" />
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required id="pwd" />
+        <button id="togglePwd" class="toggle" type="button">
+          <span class="icon-stack" id="eyeicon" style="visibility: hidden">
+            <!-- OPEN eye (shown when password is hidden) -->
+            <img id="eye-open" src="asset/open.svg" alt="" />
+            <!-- CLOSED eye (shown when password is visible) -->
+            <img id="eye-closed" src="asset/close.svg" alt="" class="hidden" />
+          </span>
+        </button>
+      </div>
+
+      <p id="errorMsg" style="
+            color: red;
+            font-size: 14px;
+            margin: 10px 0;
+            text-align: center;
+            min-height: 18px;
+            visibility: hidden;
+          "></p>
+
+      <button type="submit" class="btn" name="login" id="loginBtn">
+        Login
+      </button>
+    </form>
+    <div class="switch">
+      Don't have an account? <a href="signup.html" name="toggler">Sign Up</a>
+    </div>
+  </div>
+
+  <script src="scripts/index.js"></script>
+</body>
+
+</html>

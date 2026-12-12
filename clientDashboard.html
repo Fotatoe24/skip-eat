@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skip Eat - Student/Staff Dashboard</title>
+    <link rel="stylesheet" href="styles/clientDashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="asset/skipeatwhtrans.png" alt="" srcset="">
+        </div>
+
+        <div class="nav-links">
+            <a href="clientDashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="todays-menu.html"><i class="fas fa-utensils"></i> Today's Menu</a>
+            <a href="my-orders.html"><i class="fas fa-shopping-cart"></i> My Orders</a>
+            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+            <a href="#"><i class="fas fa-heart"></i> Favorites</a>
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+
+        <div class="logout">
+            <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for meals...">
+            </div>
+
+            <div class="user-actions">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">LP</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2 id="fullname">Hi, Louis!</h2>
+                    <p>What would you like to order today?</p>
+                </div>
+                <div class="date-display">
+                    <i class="fas fa-calendar-alt"></i> October 26, 2023
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+                <!-- Today's Specials Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-star"></i> Today's Specials</h3>
+                    </div>
+                    <div class="card-content">
+
+
+
+                    </div>
+                </div>
+
+                <!-- Current Orders Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> Current Orders</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="order-item">
+                            <div>
+                                <h4>Order #SK1234</h4>
+                                <p>Chicken Pizza, Orange Juice</p>
+                                <small>Pickup: 12:30 PM</small>
+                            </div>
+                            <span class="order-status status-ready">Ready for Pickup</span>
+                        </div>
+
+                        <div class="order-item">
+                            <div>
+                                <h4>Order #SK1235</h4>
+                                <p>Beef Burger, Fries</p>
+                                <small>Pickup: 1:15 PM</small>
+                            </div>
+                            <span class="order-status status-pending">Preparing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <div class="action-btn">
+                            <i class="fas fa-utensils"></i>
+                            <div>Browse Menu</div>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fas fa-redo"></i>
+                            <div>Reorder</div>
+                        </div>
+                        <!-- <div class="action-btn">
+                            <i class="fas fa-qrcode"></i>
+                            <div>My QR Code</div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Menu Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> Today's Menu</h3>
+                    <div class="category-filter">
+                        <select>
+                            <option>All Categories</option>
+                            <option>Main Dishes</option>
+                            <option>Snacks</option>
+                            <option>Beverages</option>
+                            <option>Desserts</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-content">
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Cart</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <div class="pickup-section">
+                    <h4><i class="fas fa-calendar-alt"></i> Pickup Details</h4>
+                    <div class="pickup-options">
+                        <div class="date-picker">
+                            <label for="pickupDate">Pickup Date:</label>
+                            <input type="date" id="pickupDate" class="date-input" min="">
+                        </div>
+
+                        <div class="time-picker">
+                            <label>Pickup Time:</label>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Time slots will be dynamically generated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span>₱0</span>
+                </div>
+
+                <button class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/clientdashboard.js"></script>
+
+</body>
+
+</html>

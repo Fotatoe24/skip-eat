@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - Skip Eat</title>
+    <link rel="stylesheet" href="styles/order-history.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="asset/skipeatwhtrans.png" alt="Skip Eat Logo">
+        </div>
+
+        <div class="nav-links">
+            <a href="clientDashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="todays-menu.html"><i class="fas fa-utensils"></i> Today's Menu</a>
+            <a href="my-orders.html"><i class="fas fa-shopping-cart"></i> My Orders</a>
+            <a href="order-history.html" class="active"><i class="fas fa-history"></i> Order History</a>
+            <a href="#"><i class="fas fa-heart"></i> Favorites</a>
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+
+        <div class="logout">
+            <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search order history...">
+            </div>
+
+            <div class="user-actions">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">LP</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h1><i class="fas fa-history"></i> Order History</h1>
+                <div class="history-stats">
+                    <div class="stat">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Total Orders</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">₱2,450</span>
+                        <span class="stat-label">Total Spent</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Favorite Items</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label for="date-filter">Date Range:</label>
+                    <select id="date-filter">
+                        <option value="all">All Time</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="3months">Last 3 Months</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="status-filter">Status:</label>
+                    <select id="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button class="filter-btn"><i class="fas fa-filter"></i> Apply Filters</button>
+            </div>
+
+            <div class="history-container">
+                <div class="history-list">
+                    <!-- History items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-details">
+                    <!-- Order details will be populated by JavaScript -->
+                </div>
+                <div class="modal-actions">
+                    <button class="action-btn reorder-btn"><i class="fas fa-redo"></i> Reorder</button>
+                    <button class="action-btn print-btn"><i class="fas fa-print"></i> Print Receipt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample order history data
+        const orderHistory = [
+            {
+                id: "SK1240",
+                date: "2023-10-25",
+                time: "11:45 AM",
+                items: [
+                    { name: "Caesar Salad", quantity: 1, price: 75 },
+                    { name: "Chocolate Cake", quantity: 1, price: 65 }
+                ],
+                total: 140,
+                status: "completed"
+            },
+            {
+                id: "SK1239",
+                date: "2023-10-24",
+                time: "1:20 PM",
+                items: [
+                    { name: "Beef Burger", quantity: 1, price: 95 },
+                    { name: "French Fries", quantity: 1, price: 45 },
+                    { name: "Orange Juice", quantity: 1, price: 35 }
+                ],
+                total: 175,
+                status: "completed"
+            },
+            {
+                id: "SK1238",
+                date: "2023-10-23",
+                time: "12:15 PM",
+                items: [
+                    { name: "Chicken Pizza", quantity: 1, price: 120 }
+                ],
+                total: 120,
+                status: "completed"
+            },
+            {
+                id: "SK1237",
+                date: "2023-10-22",
+                time: "10:30 AM",
+                items: [
+                    { name: "Pepperoni Pizza", quantity: 1, price: 130 },
+                    { name: "Orange Juice", quantity: 2, price: 35 }
+                ],
+                total: 200,
+                status: "cancelled"
+            },
+            {
+                id: "SK1236",
+                date: "2023-10-21",
+                time: "2:00 PM",
+                items: [
+                    { name: "Cheeseburger", quantity: 1, price: 85 },
+                    { name: "French Fries", quantity: 1, price: 45 }
+                ],
+                total: 130,
+                status: "completed"
+            }
+        ];
+
+        // Render order history
+        function renderOrderHistory() {
+            const historyList = document.querySelector('.history-list');
+            historyList.innerHTML = '';
+            
+            if (orderHistory.length === 0) {
+                historyList.innerHTML = '<p class="no-orders">No order history found.</p>';
+                return;
+            }
+            
+            orderHistory.forEach(order => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div class="history-item-header">
+                        <div class="order-info">
+                            <h3>Order #${order.id}</h3>
+                            <p>${formatDate(order.date)} • ${order.time}</p>
+                        </div>
+                        <div class="order-total">₱${order.total}</div>
+                    </div>
+                    <div class="history-item-body">
+                        <div class="order-items-preview">
+                            ${order.items.map(item => `
+                                <span class="item-preview">${item.name} x${item.quantity}</span>
+                            `).join('')}
+                        </div>
+                        <div class="order-status status-${order.status}">
+                            ${order.status === 'completed' ? 'Completed' : 'Cancelled'}
+                        </div>
+                    </div>
+                    <div class="history-item-actions">
+                        <button class="action-btn view-details" data-id="${order.id}">View Details</button>
+                        <button class="action-btn reorder" data-id="${order.id}">Reorder</button>
+                    </div>
+                `;
+                historyList.appendChild(historyItem);
+            });
+            
+            // Add event listeners to view details buttons
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.getAttribute('data-id');
+                    showOrderDetails(orderId);
+                });
+            });
+            
+            // Add event listeners to reorder buttons
+            document.querySelectorAll('.reorder').forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.getAttribute('data-id');
+                    reorderItems(orderId);
+                });
+            });
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Show order details modal
+        function showOrderDetails(orderId) {
+            const order = orderHistory.find(o => o.id === orderId);
+            
+            const modalBody = document.querySelector('#orderModal .order-details');
+            modalBody.innerHTML = `
+                <div class="order-summary">
+                    <div class="detail-row">
+                        <span>Order ID:</span>
+                        <span>#${order.id}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Order Date:</span>
+                        <span>${formatDate(order.date)} at ${order.time}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Status:</span>
+                        <span class="status-${order.status}">${order.status === 'completed' ? 'Completed' : 'Cancelled'}</span>
+                    </div>
+                </div>
+                <div class="order-items-details">
+                    <h4>Order Items</h4>
+                    ${order.items.map(item => `
+                        <div class="item-detail">
+                            <span>${item.name} x${item.quantity}</span>
+                            <span>₱${item.price * item.quantity}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="order-total-detail">
+                    <span>Total:</span>
+                    <span>₱${order.total}</span>
+                </div>
+            `;
+            
+            // Update reorder button
+            document.querySelector('.reorder-btn').setAttribute('data-id', order.id);
+            
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        // Reorder items
+        function reorderItems(orderId) {
+            const order = orderHistory.find(o => o.id === orderId);
+            
+            if (confirm(`Add ${order.items.length} items from this order to your cart?`)) {
+                // In a real app, this would add items to the cart
+                alert('Items added to cart! Redirecting to Today\'s Menu...');
+                // Redirect to menu page
+                window.location.href = 'todays-menu.html';
+            }
+        }
+
+        // Close modal when clicking X
+        document.querySelector('#orderModal .close-modal').addEventListener('click', function() {
+            document.getElementById('orderModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === document.getElementById('orderModal')) {
+                document.getElementById('orderModal').style.display = 'none';
+            }
+        });
+
+        // Filter functionality
+        document.querySelector('.filter-btn').addEventListener('click', function() {
+            const dateFilter = document.getElementById('date-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+            
+            // In a real app, this would filter the order history
+            alert(`Filters applied: Date - ${dateFilter}, Status - ${statusFilter}`);
+        });
+
+        // Initialize page
+        renderOrderHistory();
+    </script>
+</body>
+</html>

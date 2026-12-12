@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Skip Eat</title>
+    <link rel="stylesheet" href="styles/my-orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="asset/skipeatwhtrans.png" alt="Skip Eat Logo">
+        </div>
+
+        <div class="nav-links">
+            <a href="clientDashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="todays-menu.html"><i class="fas fa-utensils"></i> Today's Menu</a>
+            <a href="my-orders.html" class="active"><i class="fas fa-shopping-cart"></i> My Orders</a>
+            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+            <a href="#"><i class="fas fa-heart"></i> Favorites</a>
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+
+        <div class="logout">
+            <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchOrders" placeholder="Search orders...">
+            </div>
+
+            <div class="user-actions">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">LP</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h1><i class="fas fa-shopping-cart"></i> My Orders</h1>
+                <div class="order-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalOrders">0</span>
+                        <span class="stat-label">Total Orders</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="activeOrders">0</span>
+                        <span class="stat-label">Active Orders</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="pendingOrders">0</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-tabs">
+                <button class="tab-btn active" data-tab="all">All Orders</button>
+                <button class="tab-btn" data-tab="pending">Pending</button>
+                <button class="tab-btn" data-tab="confirmed">Confirmed</button>
+                <button class="tab-btn" data-tab="preparing">Preparing</button>
+                <button class="tab-btn" data-tab="ready">Ready for Pickup</button>
+                <button class="tab-btn" data-tab="completed">Completed</button>
+                <button class="tab-btn" data-tab="cancelled">Cancelled</button>
+            </div>
+
+            <div class="orders-container">
+                <!-- All Orders -->
+                <div class="orders-section active" id="all-orders">
+                    <h2>All Orders</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Pending Orders -->
+                <div class="orders-section" id="pending-orders">
+                    <h2>Pending Orders</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Confirmed Orders -->
+                <div class="orders-section" id="confirmed-orders">
+                    <h2>Confirmed Orders</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Preparing Orders -->
+                <div class="orders-section" id="preparing-orders">
+                    <h2>Preparing Orders</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Ready for Pickup Orders -->
+                <div class="orders-section" id="ready-orders">
+                    <h2>Ready for Pickup</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Completed Orders -->
+                <div class="orders-section" id="completed-orders">
+                    <h2>Completed Orders</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Cancelled Orders -->
+                <div class="orders-section" id="cancelled-orders">
+                    <h2>Cancelled Orders</h2>
+                    <div class="order-cards">
+                        <!-- Order cards will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="order-info-grid">
+                    <div class="info-section">
+                        <h3>Order Information</h3>
+                        <div class="info-row">
+                            <span class="label">Order ID:</span>
+                            <span class="value" id="modalOrderId">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Customer:</span>
+                            <span class="value" id="modalCustomer">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Email:</span>
+                            <span class="value" id="modalEmail">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Pickup Date:</span>
+                            <span class="value" id="modalPickupDate">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Pickup Time:</span>
+                            <span class="value" id="modalPickupTime">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Payment Method:</span>
+                            <span class="value" id="modalPayment">-</span>
+                        </div>
+                    </div>
+
+                    <div class="items-section">
+                        <h3>Items Ordered</h3>
+                        <div class="items-list" id="modalItems">
+                            <!-- Items will be populated dynamically -->
+                        </div>
+                        <div class="order-total">
+                            <span class="total-label">Total Amount:</span>
+                            <span class="total-value" id="modalTotal">₱0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-update-section">
+                    <h3>Update Order Status</h3>
+                    <div class="form-group">
+                        <label for="modalStatus">Status</label>
+                        <select id="modalStatus">
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="ready">Ready for Pickup</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalNotes">Order Notes (Optional)</label>
+                        <textarea id="modalNotes" placeholder="Add any notes for this order..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="updateStatusBtn">
+                    <i class="fas fa-save"></i> Update Status
+                </button>
+                <button class="btn-secondary close">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content confirm-modal-content">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script src="scripts/my-orders.js"></script>
+</body>
+
+</html>

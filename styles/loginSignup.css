@@ -1,0 +1,268 @@
+/* === Skip Eat Login/Signup Styling === */
+
+/* Colors */
+:root {
+    --primary: #4CAF50;
+    /* Fresh Green */
+    --secondary: #FF9800;
+    /* Warm Orange */
+    --accent: #FFF8E7;
+    /* Cream */
+    --text: #333333;
+    /* Charcoal Gray */
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --transition: all 0.3s ease;
+}
+
+/* Smooth fade animations */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--accent);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+body.fade-in {
+    opacity: 1;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+/* Logo container */
+.conLogo img {
+    max-width: 220px;
+    margin-bottom: 20px;
+}
+
+/* Login/Signup box */
+.container {
+    background: #fff;
+    padding: 2.2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 380px;
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(25px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.container h2 {
+    margin: 0 0 1.2rem;
+    font-size: 1.6rem;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* Input groups */
+.input-group {
+    position: relative;
+    margin-bottom: 1.2rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+
+.input-group input {
+    width: 85%;
+    padding: 10px 40px 10px 12px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+/* Icons inside inputs */
+.input-group img {
+    position: absolute;
+    right: 12px;
+    top: 70%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+
+.toggle {
+    position: absolute;
+    top: 65%;
+    right: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.toggle img {
+    width: 20px;
+    height: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Error message */
+#errorMsg {
+    min-height: 18px;
+    margin: 0.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: red;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #43a047;
+}
+
+.btn:disabled {
+    background: #9e9e9e;
+    cursor: not-allowed;
+}
+
+/* Switch text (login/signup toggle) */
+.switch {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.switch a {
+    color: var(--secondary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* Seller button */
+.seller-btn {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 10px 16px;
+    color: var(--secondary);
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+/* Buttons */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    /* Fresh Green */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #3e8e41;
+}
+
+/* Section title */
+#ownerFields h3 {
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+    /* Warm Orange */
+}
+
+/* Toast notification */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--gray-800);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    z-index: 2000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.toast.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast.success {
+    background: var(--success);
+}
+
+.toast.error {
+    background: var(--danger);
+}
+
+.toast-icon {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* Mobile */
+@media (max-width: 420px) {
+    .container {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+}

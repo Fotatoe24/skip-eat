@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Menu - Skip Eat</title>
+    <link rel="stylesheet" href="styles/todays-menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="asset/skipeatwhtrans.png" alt="Skip Eat Logo">
+        </div>
+
+        <div class="nav-links">
+            <a href="clientDashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="todays-menu.html" class="active"><i class="fas fa-utensils"></i> Today's Menu</a>
+            <a href="my-orders.html"><i class="fas fa-shopping-cart"></i> My Orders</a>
+            <a href="order-history.html"><i class="fas fa-history"></i> Order History</a>
+            <a href="#"><i class="fas fa-heart"></i> Favorites</a>
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+
+        <div class="logout">
+            <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for meals...">
+            </div>
+
+            <div class="user-actions">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">LP</div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h1><i class="fas fa-utensils"></i> Today's Menu</h1>
+                <div class="date-display">
+                    <i class="fas fa-calendar-alt"></i> <span id="currentDate"></span>
+                </div>
+                <button class="open-cart-btn" onclick="openCart()">
+                    <i class="fas fa-shopping-cart"></i> View Cart
+                </button>
+
+            </div>
+
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">All Items</button>
+                <button class="filter-btn" data-category="main">Main Dishes</button>
+                <button class="filter-btn" data-category="snacks">Snacks</button>
+                <button class="filter-btn" data-category="beverages">Beverages</button>
+                <button class="filter-btn" data-category="desserts">Desserts</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Cart Modal -->
+    <div id="addToCartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add to Cart</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-product-info">
+                    <!-- product name/price will be filled by JS -->
+                </div>
+
+                <!-- Quantity -->
+                <div class="quantity-controls">
+                    <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                    <span id="quantity">1</span>
+                    <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                </div>
+
+                <!-- Pickup Date -->
+                <div class="pickup-section">
+                    <label for="pickup-date">Pickup Date</label>
+                    <input type="date" id="pickup-date" class="date-input" min="">
+                </div>
+
+                <!-- Pickup Time -->
+                <div class="pickup-section">
+                    <label for="pickup-time">Pickup Time</label>
+                    <input type="time" id="pickup-time" class="timepickup">
+                </div>
+
+                <button id="confirmAddToCart" class="checkout-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Cart Side Panel -->
+    <div id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <h3>My Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+
+        <div class="cart-body">
+            <div class="cart-items">
+                <!-- Cart items will be populated by JavaScript -->
+            </div>
+
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₱0</span>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="checkout-modal-content">
+            <div class="checkout-modal-header">
+                <h3>Checkout</h3>
+                <button class="close-checkout-modal">&times;</button>
+            </div>
+            <div class="checkout-modal-body">
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div class="order-items" id="checkout-items">
+                        <!-- Order items will be populated by JavaScript -->
+                    </div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span id="checkout-total">₱0</span>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h4>Select Payment Method</h4>
+                    <div class="payment-option" data-method="cash">
+                        <input type="radio" id="cash" name="payment-method" value="cash">
+                        <i class="fas fa-money-bill-wave payment-icon"></i>
+                        <label for="cash">Cash on Pickup</label>
+                    </div>
+                    <div class="payment-option" data-method="card">
+                        <input type="radio" id="card" name="payment-method" value="card">
+                        <i class="fas fa-credit-card payment-icon"></i>
+                        <label for="card">Credit/Debit Card</label>
+                    </div>
+                    <div class="payment-option" data-method="paypal">
+                        <input type="radio" id="paypal" name="payment-method" value="paypal">
+                        <i class="fab fa-paypal payment-icon"></i>
+                        <label for="paypal">PayPal</label>
+                    </div>
+                </div>
+
+                <div class="payment-details" id="card-details">
+                    <h4>Card Details</h4>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" placeholder="John Doe">
+                    </div>
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-details" id="paypal-details">
+                    <h4>PayPal</h4>
+                    <p>You will be redirected to PayPal to complete your payment.</p>
+                </div>
+
+                <div class="checkout-actions">
+                    <button class="back-to-cart" id="back-to-cart">Back to Cart</button>
+                    <button class="confirm-order" id="confirm-order" disabled>Confirm Order</button>
+                </div>
+
+                <div class="processing-overlay" id="processing-overlay">
+                    <div class="processing-spinner"></div>
+                    <p>Processing your order...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toast-icon"></span>
+        <span id="toast-message"></span>
+    </div>
+
+
+
+    <script src="scripts/todays-menu.js"></script>
+</body>
+
+</html>

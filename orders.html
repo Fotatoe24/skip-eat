@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Skipeat</title>
+    <link rel="stylesheet" href="styles/orders.css">
+    <link rel="icon" href="asset/emblem.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="asset/skipeatwhtrans.png" alt="skipeat" srcset="">
+        </div>
+        <ul class="menu">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="products.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li class="active"><a href="orders.html"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+            <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+        </ul>
+        <div class="logout">
+            <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+        <header class="topbar">
+            <h1>Manage Orders</h1>
+            <div class="profile">
+                <span id="fullname">Admin Manager</span>
+                <div class="dropdown">
+                    <button class="profile-btn"><i class="fas fa-user"></i></button>
+                    <div class="dropdown-content">
+                        <a href="profile.html"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="help.html"><i class="fas fa-question-circle"></i> Help & Support</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Orders Section -->
+        <div class="orders-container">
+            <div class="orders-header">
+                <h2>All Orders</h2>
+                <div class="filters">
+                    <select id="filter-status">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="ready">Ready for Pickup</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input type="text" id="searchOrder" placeholder="Search by customer or order ID...">
+                    <button class="btn-primary" id="exportBtn"><i class="fas fa-file-export"></i> Export</button>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Pickup Time</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Orders will be dynamically populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Order Details</h2>
+
+            <div class="modal-body">
+                <div class="order-info">
+                    <p><strong>Order ID:</strong> <span id="modalOrderId">-</span></p>
+                    <p><strong>Customer:</strong> <span id="modalCustomer">-</span></p>
+                    <p><strong>Email:</strong> <span id="modalEmail">-</span></p>
+                    <p><strong>Pickup Date:</strong> <span id="modalPickupDate">-</span></p>
+                    <p><strong>Pickup Time:</strong> <span id="modalPickupTime">-</span></p>
+                    <p><strong>Payment Method:</strong> <span id="modalPayment">-</span></p>
+                </div>
+
+                <div class="order-items">
+                    <h3>Items Ordered:</h3>
+                    <ul id="modalItems">
+                        <!-- Items will be populated dynamically -->
+                    </ul>
+                    <div class="order-total">
+                        <strong>Total: <span id="modalTotal">₱0</span></strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalStatus">Update Order Status</label>
+                    <select id="modalStatus">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="ready">Ready for Pickup</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="order-notes">
+                    <label for="modalNotes">Order Notes (Optional)</label>
+                    <textarea id="modalNotes" placeholder="Add any notes for this order..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-primary" id="updateStatusBtn">Update Status</button>
+                <button class="btn-secondary close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/orders.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skip Eat - Owner Dashboard</title>
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <!-- Placeholder for logo -->
+      <img src="asset/skipeatwhtrans.png" alt="skipeat" srcset="">
+    </div>
+    <ul class="menu">
+      <li class="active"><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="products.html"><i class="fas fa-utensils"></i> Menu</a></li>
+      <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+      <li><a href="orders.html"><i class="fas fa-clipboard-list"></i> My Orders</a></li>
+      <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+    </ul>
+    <div class="logout">
+      <a href="index.html" id="btnlogout"><i class="fas fa-sign-out-alt"></i> Log out</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <h1 id="username">Owner Dashboard</h1>
+      <div class="profile">
+        <span id="fullname">Admin Manager</span>
+        <div class="dropdown">
+          <button class="profile-btn"><i class="fas fa-user"></i></button>
+          <div class="dropdown-content">
+            <a href="profile.html"><i class="fas fa-user-circle"></i> My Profile</a>
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+            <a href="help.html"><i class="fas fa-question-circle"></i> Help & Support</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <section class="cards">
+      <div class="card green">
+        <h3 id="productcount">2</h3>
+        <p>Active Products</p>
+        <small id="totalProduct">total products: 0</small>
+      </div>
+      <div class="card orange">
+        <h3 id="totalOrders">47</h3>
+        <p>Total Orders</p>
+        <!--  <small>12% increase</small>-->
+      </div>
+      <!--<div class="card cream">
+        <h3 id="reservedOrders">15</h3>
+        <p>Pending Orders</p>
+        <small>5 ready for pickup</small>
+      </div>
+      <div class="card red">
+        <h3 id="lowStock">3</h3>
+        <p>Low Stock Items</p>
+        <small>Needs attention</small>
+      </div>-->
+    </section>
+
+    <!-- Main Content Area -->
+    <section class="content">
+      <!-- Left Column -->
+      <div>
+        <!-- Recent Orders -->
+        <div class="content-section">
+          <h2><i class="fas fa-clipboard-list"></i> Recent Orders</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#SK1247</td>
+                  <td>Louis F.</td>
+                  <td>Chicken Pizza, Juice</td>
+                  <td>10:15 AM</td>
+                  <td><span class="status-badge status-ready">Ready</span></td>
+                  <td>
+                    <button class="action-btn" title="Mark as completed"><i class="fas fa-check"></i></button>
+                    <button class="action-btn" title="View details"><i class="fas fa-eye"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#SK1246</td>
+                  <td>Maria S.</td>
+                  <td>Beef Burger, Fries</td>
+                  <td>10:05 AM</td>
+                  <td><span class="status-badge status-pending">Preparing</span></td>
+                  <td>
+                    <button class="action-btn" title="Mark as ready"><i class="fas fa-utensils"></i></button>
+                    <button class="action-btn" title="View details"><i class="fas fa-eye"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#SK1245</td>
+                  <td>John D.</td>
+                  <td>Pepperoni Pizza</td>
+                  <td>9:45 AM</td>
+                  <td><span class="status-badge status-completed">Completed</span></td>
+                  <td>
+                    <button class="action-btn" title="Reorder"><i class="fas fa-redo"></i></button>
+                    <button class="action-btn" title="View details"><i class="fas fa-eye"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#SK1244</td>
+                  <td>Sarah M.</td>
+                  <td>Salad, Water</td>
+                  <td>9:30 AM</td>
+                  <td><span class="status-badge status-completed">Completed</span></td>
+                  <td>
+                    <button class="action-btn" title="Reorder"><i class="fas fa-redo"></i></button>
+                    <button class="action-btn" title="View details"><i class="fas fa-eye"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sales Chart 
+        <div class="content-section">
+          <h2><i class="fas fa-chart-line"></i> Daily Sales</h2>
+          <div class="chart-placeholder">
+            Daily Sales Chart Visualization
+          </div>
+        </div>
+      </div>-->
+
+        <!-- Right Column -->
+        <div>
+          <!-- Low Stock Alerts -->
+          <!-- <div class="content-section">
+          <h2><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h2>
+          <div class="stock-item">
+            <div class="stock-info">
+              <h4>Beef Patty</h4>
+              <p>Main ingredient for burgers</p>
+            </div>
+            <div class="stock-level stock-low">3 left</div>
+          </div>
+
+          <div class="stock-item">
+            <div class="stock-info">
+              <h4>Mozzarella Cheese</h4>
+              <p>For pizzas and sandwiches</p>
+            </div>
+            <div class="stock-level stock-medium">7 left</div>
+          </div>
+
+          <div class="stock-item">
+            <div class="stock-info">
+              <h4>Orange Juice</h4>
+              <p>250ml bottles</p>
+            </div>
+            <div class="stock-level stock-low">5 left</div>
+          </div>
+        </div>-->
+
+          <!-- Popular Items -->
+          <div class="content-section">
+            <h2><i class="fas fa-star"></i> Popular Items</h2>
+            <div class="popular-item">
+              <img
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                alt="Chicken Pizza">
+              <div class="popular-details">
+                <h4>Chicken Pizza</h4>
+                <p>Freshly baked with mozzarella</p>
+              </div>
+              <div class="order-count">24 orders</div>
+            </div>
+
+            <div class="popular-item">
+              <img
+                src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                alt="Beef Burger">
+              <div class="popular-details">
+                <h4>Beef Burger</h4>
+                <p>Juicy beef patty with vegetables</p>
+              </div>
+              <div class="order-count">18 orders</div>
+            </div>
+
+            <div class="popular-item">
+              <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                alt="Pepperoni Pizza">
+              <div class="popular-details">
+                <h4>Pepperoni Pizza</h4>
+                <p>Classic pizza with pepperoni</p>
+              </div>
+              <div class="order-count">15 orders</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="content-section">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+            <div class="quick-actions">
+              <div class="action-card">
+                <i class="fas fa-utensils"></i>
+                <div>Update Menu</div>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-chart-bar"></i>
+                <div>View Reports</div>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-bell"></i>
+                <div>Send Notification</div>
+              </div>
+              <div class="action-card">
+                <i class="fas fa-box"></i>
+                <div>Manage Inventory</div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+  </main>
+
+  <script src="scripts/dashboard.js"></script>
+</body>
+
+</html>
